@@ -173,3 +173,20 @@ body {
     border: 8px solid transparent;
     border-top-color: #D17557;
 }
+
+.loader {
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    border: 3px solid #D1D5DB;
+    border-top-color: #D17557;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-top: 50px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}

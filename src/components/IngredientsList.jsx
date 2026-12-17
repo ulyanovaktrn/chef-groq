@@ -17,6 +17,11 @@ export default function IngredientsList(props) {
                     <button className="get-recipe-button" onClick={props.getRecipeMarkdown}>Get a recipe</button>
                 </div>
             }
+            {
+                props.isLoading ?
+                <span className="loader" aria-label="Getting the Recipe" /> :
+                null
+            }
         </section>
     )
 }
