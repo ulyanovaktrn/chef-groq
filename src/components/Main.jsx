@@ -1,0 +1,59 @@
+import React from "react"
+import GroqRecipe from "./GroqRecipe";
+import IngredientsList from "./IngredientsList";
+import Notice from "./Notice";
+import { getRecipeFromGroq } from "../ai";
+// Did: 
+// formatted ingredients text
+// delete doubled ingredients
+// если ингридиент ранее добавлен, уведомлять пользователя
+
+export default function Main() {
+// TODO:
+// кнопка а-ля новый рецепт, которая стирает ингридиенты и рецепт (?)
+// загрузка на время ожидания рецепта
+    const [ingredients, setIngredients] = React.useState([]);
+    const [recipe, setRecipe] = React.useState("")
+    const [alreadyAddedNotice, setAlreadyAddedNotice] = React.useState("")
+
+    function addIngredient(userIngredient) {
+        const newIngredient = userIngredient.get("ingredient")
+        const formattedIngredient = newIngredient[0].toUpperCase() + newIngredient.slice(1).toLowerCase()
+        if (!ingredients.includes(formattedIngredient)) {
+            setIngredients(prevIngredients => [...prevIngredients, formattedIngredient])
+        } else {
+            setAlreadyAddedNotice(`You've already added ${formattedIngredient}.`)
+        }
+    }
+
+    async function getRecipeMarkdown() {
+        const recipeMarkdown = await getRecipeFromGroq(ingredients)
+        setRecipe(recipeMarkdown)
+    }
+
+    function clearAlreadyAddedNotice() {
+        setAlreadyAddedNotice("")
+    }
+
+    return (
+        <>
+        <form className="ingredient-form" action={addIngredient}>
+            <div className="input-container">
+                { alreadyAddedNotice ? <Notice text={alreadyAddedNotice} /> : null}
+                <input 
+                    className="ingredient-form-text-input" 
+                    type="text" 
+                    aria-label="Add ingredient"
+                    placeholder="e.g., eggs"
+                    name="ingredient"
+                    onChange={clearAlreadyAddedNotice}
+                    required
+                />
+            </div>
+            <button className="ingredient-form-button" type="submit">Add ingredient</button>
+        </form>
+        { ingredients.length ? <IngredientsList ingredients={ingredients} getRecipeMarkdown={getRecipeMarkdown} /> : null }
+        { recipe ? <GroqRecipe recipe={recipe} /> : null }
+        </>
+    )
+}
