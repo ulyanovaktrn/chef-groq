@@ -3,13 +3,7 @@ import GroqRecipe from "./GroqRecipe";
 import IngredientsList from "./IngredientsList";
 import Notice from "./Notice";
 import { getRecipeFromGroq } from "../ai";
-// Did: 
-// formatted ingredients text
-// delete doubled ingredients
-// если ингридиент ранее добавлен, уведомлять пользователя
-// загрузка на время ожидания рецепта
-// кнопка а-ля новый рецепт, которая стирает ингридиенты и рецепт (?)
-// крестик напротив каждого ингридиента, чтобы убирать их по отдельности
+
 
 export default function Main() {
     const [ingredients, setIngredients] = React.useState([]);
