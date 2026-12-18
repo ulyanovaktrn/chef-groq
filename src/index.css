@@ -99,6 +99,20 @@ body {
     margin-bottom: 0;
 }
 
+.remove-ingredient-button {
+    border: none;
+    background-color: white;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.remove-ingredient-button::before {
+    content: "×";
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #D17557;
+}
+
 .get-recipe-container {
     display: flex;
     justify-content: space-between;

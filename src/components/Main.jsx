@@ -9,11 +9,9 @@ import { getRecipeFromGroq } from "../ai";
 // если ингридиент ранее добавлен, уведомлять пользователя
 // загрузка на время ожидания рецепта
 // кнопка а-ля новый рецепт, которая стирает ингридиенты и рецепт (?)
-
-export default function Main() {
-// TODO:
 // крестик напротив каждого ингридиента, чтобы убирать их по отдельности
 
+export default function Main() {
     const [ingredients, setIngredients] = React.useState([]);
     const [recipe, setRecipe] = React.useState("")
     const [alreadyAddedNotice, setAlreadyAddedNotice] = React.useState("")
@@ -50,6 +48,13 @@ export default function Main() {
         clearAlreadyAddedNotice()
     }
 
+    function removeIngredient(ingredientToRemove) {
+        setIngredients(prevIngredients => 
+            prevIngredients.filter(ingredient => ingredient !== ingredientToRemove)
+        )
+        setRecipe("")
+    }
+
     return (
         <>
         <form className="ingredient-form" action={addIngredient}>
@@ -74,6 +79,7 @@ export default function Main() {
                 getRecipeMarkdown={getRecipeMarkdown} 
                 isLoading={isLoading} 
                 clearIngredients={clearIngredients}
+                removeIngredient={removeIngredient}
                 hasRecipe={Boolean(recipe)}
             /> : 
             null 

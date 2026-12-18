@@ -1,6 +1,13 @@
 export default function IngredientsList(props) {
     const ingredientsListItems = props.ingredients.map(ingredient =>
-        <li key={ingredient}>{ingredient}</li>
+        <li key={ingredient}>
+            {ingredient}
+            <button className="remove-ingredient-button"
+                type="button"
+                onClick={() => props.removeIngredient(ingredient)}
+                aria-label={`Remove ${ingredient}`}
+            ></button>
+        </li>
     )
 
     return (
