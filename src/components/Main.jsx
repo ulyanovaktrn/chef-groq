@@ -8,10 +8,11 @@ import { getRecipeFromGroq } from "../ai";
 // delete doubled ingredients
 // если ингридиент ранее добавлен, уведомлять пользователя
 // загрузка на время ожидания рецепта
+// кнопка а-ля новый рецепт, которая стирает ингридиенты и рецепт (?)
 
 export default function Main() {
 // TODO:
-// кнопка а-ля новый рецепт, которая стирает ингридиенты и рецепт (?)
+// крестик напротив каждого ингридиента, чтобы убирать их по отдельности
 
     const [ingredients, setIngredients] = React.useState([]);
     const [recipe, setRecipe] = React.useState("")
@@ -30,6 +31,7 @@ export default function Main() {
 
     async function getRecipeMarkdown() {
         setIsLoading(true)
+        if (recipe) setRecipe("")
         try {
         const recipeMarkdown = await getRecipeFromGroq(ingredients)
         setRecipe(recipeMarkdown)
@@ -40,6 +42,12 @@ export default function Main() {
 
     function clearAlreadyAddedNotice() {
         setAlreadyAddedNotice("")
+    }
+
+    function clearIngredients() {
+        setIngredients([])
+        setRecipe("")
+        clearAlreadyAddedNotice()
     }
 
     return (
@@ -59,8 +67,18 @@ export default function Main() {
             </div>
             <button className="ingredient-form-button" type="submit">Add ingredient</button>
         </form>
-        { ingredients.length ? <IngredientsList ingredients={ingredients} getRecipeMarkdown={getRecipeMarkdown} isLoading={isLoading} /> : null }
-        { recipe ? <GroqRecipe recipe={recipe} /> : null }
+        { 
+            ingredients.length ? 
+            <IngredientsList 
+                ingredients={ingredients} 
+                getRecipeMarkdown={getRecipeMarkdown} 
+                isLoading={isLoading} 
+                clearIngredients={clearIngredients}
+                hasRecipe={Boolean(recipe)}
+            /> : 
+            null 
+        }
+        { recipe ? <GroqRecipe recipe={recipe} isLoading={isLoading} /> : null }
         </>
     )
 }

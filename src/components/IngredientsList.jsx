@@ -6,7 +6,16 @@ export default function IngredientsList(props) {
     return (
         <section className="ingredients-list-container">
             <h2 className="ingredients-list-title">Ingredients on hand:</h2>
-            <ul className="ingredients-list" aria-live="polite">{ingredientsListItems}</ul>
+            <div className="ingredients-list">
+            <ul aria-live="polite">{ingredientsListItems}</ul>
+            <button 
+                class="clear-ingredients-button" 
+                onClick={ props.clearIngredients } 
+                disabled={props.isLoading}
+            >
+                {props.hasRecipe ? "Start over" : "Clear ingredients"}
+            </button>
+            </div>
             {
                 props.ingredients.length > 3 && 
                 <div className="get-recipe-container">
@@ -14,7 +23,13 @@ export default function IngredientsList(props) {
                         <h3>Ready for a recipe?</h3>
                         <p>Generate a recipe from your list of ingredients.</p>
                     </div>
-                    <button className="get-recipe-button" onClick={props.getRecipeMarkdown}>Get a recipe</button>
+                    <button 
+                        className="get-recipe-button" 
+                        onClick={props.getRecipeMarkdown}
+                        disabled={props.isLoading}
+                    >
+                        {props.isLoading ? "Getting a recipe" : "Get a recipe"}
+                    </button>
                 </div>
             }
             {
