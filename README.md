@@ -1,5 +1,5 @@
 ## Preview
-https://chef-groq-with-backend.vercel.app/
+[Generate a Recipe](https://chef-groq-with-backend.vercel.app/)
 https://console.groq.com/keys
 
 ## Features Implemented Beyond the Tutorial
