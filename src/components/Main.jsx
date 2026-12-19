@@ -10,6 +10,14 @@ export default function Main() {
     const [recipe, setRecipe] = React.useState("")
     const [alreadyAddedNotice, setAlreadyAddedNotice] = React.useState("")
     const [isLoading, setIsLoading] = React.useState(false)
+    const recipeSection = React.useRef(null)
+    console.log(recipeSection)
+
+    React.useEffect(() => {
+        if (recipe && recipeSection.current) recipeSection.current.scrollIntoView({behavior: "smooth"})
+        }, 
+        [Boolean(recipe)]
+    )
 
     function addIngredient(userIngredient) {
         const newIngredient = userIngredient.get("ingredient")
@@ -33,7 +41,9 @@ export default function Main() {
     }
 
     function clearAlreadyAddedNotice() {
-        setAlreadyAddedNotice("")
+        if (alreadyAddedNotice) {
+            setAlreadyAddedNotice("")
+        }
     }
 
     function clearIngredients() {
@@ -75,6 +85,7 @@ export default function Main() {
                 clearIngredients={clearIngredients}
                 removeIngredient={removeIngredient}
                 hasRecipe={Boolean(recipe)}
+                ref={recipeSection}
             /> : 
             null 
         }

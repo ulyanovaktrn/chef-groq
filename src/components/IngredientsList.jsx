@@ -16,9 +16,10 @@ export default function IngredientsList(props) {
             <div className="ingredients-list">
             <ul aria-live="polite">{ingredientsListItems}</ul>
             <button 
-                class="clear-ingredients-button" 
+                className="clear-ingredients-button" 
                 onClick={ props.clearIngredients } 
                 disabled={props.isLoading}
+                ref={props.ref}
             >
                 {props.hasRecipe ? "Start over" : "Clear ingredients"}
             </button>
