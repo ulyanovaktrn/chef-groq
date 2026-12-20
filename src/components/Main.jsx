@@ -11,7 +11,6 @@ export default function Main() {
     const [alreadyAddedNotice, setAlreadyAddedNotice] = React.useState("")
     const [isLoading, setIsLoading] = React.useState(false)
     const recipeSection = React.useRef(null)
-    console.log(recipeSection)
 
     React.useEffect(() => {
         if (recipe && recipeSection.current) recipeSection.current.scrollIntoView({behavior: "smooth"})
